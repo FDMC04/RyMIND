@@ -48,6 +48,33 @@ $('.js-addwish-detail').each(function(){
 
 /*---------------------------------------------*/
 
+// $(document).ready(function(){
+
+//     $('.btn-num-product-up').click(function(e){
+//         e.preventDefault();
+//         let input = $('#cant-product');
+//         let currentVal = parseInt(input.val());
+//         let step = parseInt(input.attr('data-step')); // Leer si es 50 o 1
+//         input.val(currentVal + step);
+//     });
+
+//     $('.btn-num-product-down').click(function(e){
+//         e.preventDefault();
+//         let input = $('#cant-product');
+//         let currentVal = parseInt(input.val());
+//         let step = parseInt(input.attr('data-step')); // Leer si es 50 o 1
+//         let min = parseInt(input.attr('min'));
+
+//         if(currentVal > min){
+//             input.val(currentVal - step);
+//         }
+//     });
+
+// });
+
+
+
+
 $('.js-addcart-detail').each(function(){
 	var nameProduct = $(this).parent().parent().parent().parent().find('.js-name-detail').html();
 	$(this).on('click', function(){
@@ -109,25 +136,70 @@ $('.js-pscroll').each(function(){
 
 /*==================================================================
 [ +/- num product ]*/
-$('.btn-num-product-down').on('click', function(){
-	let numProduct = Number($(this).next().val());
+// $('.btn-num-product-down').on('click', function(e){
+// 	e.preventDefault();
+// 	let numProduct = Number($(this).next().val());
+// 	let idpr = this.getAttribute('idpr');
+// 	if(numProduct > 1) $(this).next().val(numProduct - 1);
+// 	let cant = $(this).next().val();
+// 	if(idpr != null){
+// 		fntUpdateCant(idpr,cant);
+// 	}
+// });
+
+// $('.btn-num-product-up').on('click', function(){
+// 	let numProduct = Number($(this).prev().val());
+// 	let idpr = this.getAttribute('idpr');
+// 	$(this).prev().val(numProduct + 1);
+// 	let cant = $(this).prev().val();
+// 	if(idpr != null){
+// 		fntUpdateCant(idpr,cant);
+// 	}
+// });
+
+$('.btn-num-product-down').on('click', function(e){
+	e.preventDefault();
+	let input = $(this).next();
+	let numProduct = Number(input.val());
 	let idpr = this.getAttribute('idpr');
-	if(numProduct > 1) $(this).next().val(numProduct - 1);
-	let cant = $(this).next().val();
+	let step = (numProduct >= 50) ? 50 : 1;
+	let min = parseInt(input.attr('min'));
+
+	if(numProduct > min){
+		let newVal = numProduct - step;
+		if(newVal < min){
+			newVal = min;
+		}
+		input.val(newVal);
+	}
+
+	let cant = input.val();
 	if(idpr != null){
-		fntUpdateCant(idpr,cant);
+		fntUpdateCant(idpr, cant);
 	}
 });
 
-$('.btn-num-product-up').on('click', function(){
-	let numProduct = Number($(this).prev().val());
+$('.btn-num-product-up').on('click', function(e){
+	e.preventDefault();
+	let input = $(this).prev();
+	let numProduct = Number(input.val());
 	let idpr = this.getAttribute('idpr');
-	$(this).prev().val(numProduct + 1);
-	let cant = $(this).prev().val();
+	let step = (numProduct >= 50) ? 50 : 1;
+	let max = parseInt(input.attr('max'));
+
+	let newVal = numProduct + step;
+	if(newVal > max){
+		newVal = max;
+	}
+	input.val(newVal);
+
+	let cant = input.val();
 	if(idpr != null){
-		fntUpdateCant(idpr,cant);
+		fntUpdateCant(idpr, cant);
 	}
 });
+
+
 
 // Actualizar producto
 if(document.querySelector(".num-product")){

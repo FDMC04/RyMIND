@@ -345,7 +345,7 @@
 							);
 							$_SESSION['dataorden'] = $arrResponse;
 							unset($_SESSION['arrCarrito']);
-							session_start();
+							session_regenerate_id(true);
 						}
 					}
 					else{ //Pago con Paypal
@@ -374,7 +374,16 @@
 										$productoid = $producto['idproducto'];
 										$precio = $producto['precio'];
 										$cantidad = $producto['cantidad'];
-										$this->insertDetalle($request_pedido,$productoid,$precio,$cantidad);
+										$isStock = $this->validateStock($productoid, $cantidad);
+										// !
+										if($isStock){
+											$this->insertDetalle($request_pedido, $productoid, $precio, $cantidad);
+											$this->updateStock($productoid, $cantidad); // Aquí restamos stock
+										}else{
+											$arrResponse = array("status" => false, "msg" => 'El producto ya no esta en stock.');
+										}
+										// !
+										// $this->insertDetalle($request_pedido,$productoid,$precio,$cantidad);
 									}
 									$infoOrden = $this->getPedido($request_pedido);
 									$dataEmailOrden = array( 	
@@ -393,7 +402,7 @@
 									);
 									$_SESSION['dataorden'] = $arrResponse;
 									unset($_SESSION['arrCarrito']);
-									session_start();
+									session_regenerate_id(true);
 								}
 								else{
 									$arrResponse = array("status" => false, "msg" => 'No es posible procesar el pedido.');

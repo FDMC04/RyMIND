@@ -360,3 +360,11 @@
 	color: #dc3545;
 	font-size: 42px;
 }
+
+.justify-center {
+    justify-content: center;
+}
+
+.align-center {
+    align-items: center;
+}

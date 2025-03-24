@@ -13,6 +13,9 @@ trait TCliente{
     private $intTipoId;
     private $intIdTransaccion;
 
+    private $intIdProducto;
+    private $intCantidad;
+
 
 
     public function insertCliente(string $nombre, string $apellido, int $telefono, string $email, string $password, int $tipoid){
@@ -77,6 +80,50 @@ trait TCliente{
         $return = $request_insert;
         return $return;
     }
+
+    public function updateStock(int $productoid, int $cantidad){
+        $this->con = new Mysql();
+        $this->intIdProducto = $productoid;
+    
+        // Consultar stock actual
+        $query_producto = "SELECT stock FROM producto WHERE idproducto = $this->intIdProducto";
+        $producto = $this->con->select($query_producto);
+    
+        if($producto){
+            $stockActual = intval($producto['stock']);
+            $nuevoStock = $stockActual - $cantidad;
+    
+            if($nuevoStock < 0){
+                $nuevoStock = 0; // Evitamos negativo
+            }
+            $this->intCantidad = $nuevoStock;
+    
+            // Actualizar stock
+            $query_update = "UPDATE producto SET stock = ? WHERE idproducto = $this->intIdProducto";
+            $arrUpdate = array($this->intCantidad);
+            $this->con->update($query_update, $arrUpdate);
+    
+            return true;
+        }
+        return false; // Producto no encontrado
+    }
+    
+    public function validateStock(int $productoid, int $cantidad){
+        $this->con = new Mysql();
+        $this->intIdProducto = $productoid;
+        $this->intCantidad = $cantidad;
+    
+        $query = "SELECT stock FROM producto WHERE idproducto = $this->intIdProducto";
+        $producto = $this->con->select($query);
+    
+        if($producto){
+            if(intval($producto['stock']) >= $this->intCantidad){
+                return true; // Hay suficiente stock
+            }
+        }
+        return false; // No hay stock suficiente
+    }
+    
 
     public function insertDetalleTemp(array $pedido){
         $this-> intIdUsuario = $pedido['idcliente'];
