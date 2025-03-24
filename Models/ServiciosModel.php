@@ -16,7 +16,7 @@
 		}
 
         public function cantServicios(){
-            $sql = "SELECT COUNT(*) as total_registros FROM producto WHERE status = 1 AND categoriaid = 7 ";
+            $sql = "SELECT COUNT(*) as total_registros FROM producto WHERE status = 1 AND categoriaid = ". CSERVICIO ." ";
             $result_register = $this->select($sql);
             $total_registro = $result_register;
             return $total_registro;
@@ -37,7 +37,7 @@
                 p.stock
             FROM producto p INNER JOIN categoria c 
             ON p.categoriaid = c.idcategoria
-            WHERE p.status = 1 AND categoriaid = 7 ORDER BY p.idproducto DESC LIMIT $desde,$porpagina ";
+            WHERE p.status = 1 AND categoriaid = ". CSERVICIO ." ORDER BY p.idproducto DESC LIMIT $desde,$porpagina ";
             $request = $this->select_all($sql);
             if(count($request) > 0){
                 for ($c=0; $c < count($request); $c++) { 

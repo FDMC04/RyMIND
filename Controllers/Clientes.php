@@ -6,7 +6,6 @@
 			// sessionStart();
 			parent::__construct();
 			session_start();
-			// session_regenerate_id(true);
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
@@ -43,7 +42,7 @@
 					$strNit = strClean($_POST['txtNit']);
 					$strNomFiscal = strClean($_POST['txtNombreFiscal']);
 					$strDirFiscal = strClean($_POST['txtDirFiscal']);
-					$intTipoId = 7;
+					$intTipoId = RCLIENTES;
 					$request_user = "";
 
 					if($idUsuario == 0)

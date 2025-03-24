@@ -44,7 +44,7 @@
 
 		public function selectCategorias()
 		{
-			$sql = "SELECT * FROM categoria WHERE status != 0 ";
+			$sql = "SELECT * FROM categoria WHERE status != 0 AND idcategoria != ".CSERVICIO;
 				$request = $this->select_all($sql);
 				return $request;
 		}

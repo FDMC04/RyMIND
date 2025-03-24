@@ -247,7 +247,7 @@
 					$intTelefono = intval(strClean($_POST['txtTelefono']));
 					// strtolower convierte todas las letras en minusculas
 					$strEmail = strtolower(strClean($_POST["txtEmailCliente"]));
-					$intTipoId = 7;
+					$intTipoId = RCLIENTES;
 					$request_user = "";
 					$strPassword =  passGenerator();
 					$strPasswordEncript = hash("SHA256",$strPassword);
@@ -345,7 +345,7 @@
 							);
 							$_SESSION['dataorden'] = $arrResponse;
 							unset($_SESSION['arrCarrito']);
-							session_regenerate_id(true);
+							session_start();
 						}
 					}
 					else{ //Pago con Paypal
@@ -393,7 +393,7 @@
 									);
 									$_SESSION['dataorden'] = $arrResponse;
 									unset($_SESSION['arrCarrito']);
-									session_regenerate_id(true);
+									session_start();
 								}
 								else{
 									$arrResponse = array("status" => false, "msg" => 'No es posible procesar el pedido.');

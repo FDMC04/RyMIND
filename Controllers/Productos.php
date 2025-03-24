@@ -152,7 +152,7 @@
 					$strDescSer = strClean($_POST['txtDescSer']);
 					$strDescripcionSer = strClean($_POST['txtDescripcionSer']);
 					$strCodigoSer = strClean($_POST['txtCodigoSer']);
-					$intCategoriaIdSer = 7;
+					$intCategoriaIdSer = CSERVICIO;
 					$strPrecio = 0;
 					$intStock = 0;
 					$intStatusSer = intval($_POST['listStatusSer']);

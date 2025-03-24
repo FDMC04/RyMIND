@@ -28,7 +28,7 @@ trait TProducto{
 			p.stock
 		FROM producto p INNER JOIN categoria c 
 		ON p.categoriaid = c.idcategoria
-		WHERE p.status != 0 AND categoriaid != 7 ORDER BY p.idproducto DESC LIMIT ".CANTPRODHOME;
+		WHERE p.status != 0 AND categoriaid != ". CSERVICIO ." ORDER BY p.idproducto DESC LIMIT ".CANTPRODHOME;
 		$request = $this->con->select_all($sql);
 		if(count($request) > 0){
 			for ($c=0; $c < count($request); $c++) { 
@@ -61,7 +61,7 @@ trait TProducto{
 			p.stock
 		FROM producto p INNER JOIN categoria c 
 		ON p.categoriaid = c.idcategoria
-		WHERE p.status = 1 AND categoriaid != 7 ORDER BY p.idproducto DESC LIMIT $desde,$porpagina ";
+		WHERE p.status = 1 AND categoriaid != ". CSERVICIO ." ORDER BY p.idproducto DESC LIMIT $desde,$porpagina ";
 		$request = $this->con->select_all($sql);
 		if(count($request) > 0){
 			for ($c=0; $c < count($request); $c++) { 

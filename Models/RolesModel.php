@@ -17,7 +17,7 @@
 		{
 			$whereAdmin = "";
 			if($_SESSION['idUser'] != 1){
-				$whereAdmin = " and idrol !=1 ";
+				$whereAdmin = " and idrol != ".RADMINISTRADOR;
 			}
 			// Extrae los roles de la base de datos
 			$sql = "SELECT * FROM rol WHERE status != 0 " . $whereAdmin;

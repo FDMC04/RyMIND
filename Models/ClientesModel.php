@@ -67,14 +67,14 @@
 		{
 			$sql = "SELECT idpersona,identificacion,nombres,apellidos,telefono,email_user,password,status
 				FROM persona  
-				WHERE rolid = 7 AND status != 0 ";
+				WHERE rolid = ". RCLIENTES ." AND status != 0 ";
 				$request = $this->select_all($sql);
 				return $request;
 		}
 
 		public function selectCliente(int $idpersona){
 			$this->intIdUsuario = $idpersona;
-			$sql = "SELECT idpersona,identificacion,nombres,apellidos,telefono,email_user,nit,nombrefiscal,direccionfiscal,status,DATE_FORMAT(datecreated, '%d-%m-%Y') as fechaRegistro FROM persona WHERE idpersona = $this->intIdUsuario AND rolid = 7";
+			$sql = "SELECT idpersona,identificacion,nombres,apellidos,telefono,email_user,nit,nombrefiscal,direccionfiscal,status,DATE_FORMAT(datecreated, '%d-%m-%Y') as fechaRegistro FROM persona WHERE idpersona = $this->intIdUsuario AND rolid = ".RCLIENTES;
 			// echo $sql; exit();
 			$request = $this->select($sql);
 			return $request;
@@ -138,7 +138,7 @@
 		public function deleteCliente(int $idtipousuario)
 		{
 			$this->intIdUsuario = $idtipousuario;
-			$sql = "UPDATE persona SET status = ? WHERE idpersona = $this->intIdUsuario AND rolid = 7 ";
+			$sql = "UPDATE persona SET status = ? WHERE idpersona = $this->intIdUsuario AND rolid = ". RCLIENTES ." ";
 			$arrData = array(0);
 			$request = $this->update($sql,$arrData);
 			return $request;
