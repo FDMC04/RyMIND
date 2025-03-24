@@ -147,7 +147,7 @@
 					{
 						$arrResponse = array('status' => false, 'msg' => 'Datos no encotrados.');
 					}else{
-						$arrData['url_portada'] = media().'/images/uploads/'.$arrData['portada'];
+						$arrData['url_portada'] = media().'images/uploads/'.$arrData['portada'];
 						$arrResponse = array('status' => true, 'data' => $arrData);
 					}
 					echo json_encode($arrResponse, JSON_UNESCAPED_UNICODE);

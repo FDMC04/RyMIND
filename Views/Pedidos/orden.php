@@ -29,7 +29,7 @@
         <section id="sPedido" class="invoice">
             <div class="row mb-4">
             <div class="col-6">
-                <h2 class="page-header"><img width="180px" src="<?= media(); ?>/images/logo.png" ></h2>
+                <h2 class="page-header"><img width="180px" src="<?= media(); ?>images/logo.png" ></h2>
             </div>
             <div class="col-6">
                 <h5 class="textright">Fecha: <?= $orden['fecha'] ?></h5>

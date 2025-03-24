@@ -232,7 +232,7 @@
 						{
 							for($i=0; $i < count($arrImg); $i++)
 							{
-								$arrImg[$i]['url_image'] = media().'/images/uploads/'.$arrImg[$i]['img'];
+								$arrImg[$i]['url_image'] = media().'images/uploads/'.$arrImg[$i]['img'];
 							}
 						}
 						$arrData['images'] = $arrImg;

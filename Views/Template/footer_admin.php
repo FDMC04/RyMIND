@@ -4,24 +4,24 @@
     </script>
 
     <!-- Essential javascripts for application to work-->
-    <script src="<?= media(); ?>/js/jquery-3.3.1.min.js"></script>
-    <script src="<?= media(); ?>/js/popper.min.js"></script>
-    <script src="<?= media(); ?>/js/bootstrap.min.js"></script>
-    <script src="<?= media(); ?>/js/main.js"></script>
-    <script src="<?= media(); ?>/js/fontawesome.js"></script>
+    <script src="<?= media(); ?>js/jquery-3.3.1.min.js"></script>
+    <script src="<?= media(); ?>js/popper.min.js"></script>
+    <script src="<?= media(); ?>js/bootstrap.min.js"></script>
+    <script src="<?= media(); ?>js/main.js"></script>
+    <script src="<?= media(); ?>js/fontawesome.js"></script>
     <!-- The javascript plugin to display page loading on top-->
-    <script src="<?= media(); ?>/js/plugins/pace.min.js"></script>
+    <script src="<?= media(); ?>js/plugins/pace.min.js"></script>
     <!-- Page specific javascripts-->
-    <script type="text/javascript" src="<?= media(); ?>/js/plugins/sweetalert.min.js"></script>
+    <script type="text/javascript" src="<?= media(); ?>js/plugins/sweetalert.min.js"></script>
 
-    <script type="text/javascript" src="<?= media(); ?>/js/tinymce/tinymce.min.js"></script>
+    <script type="text/javascript" src="<?= media(); ?>js/tinymce/tinymce.min.js"></script>
 
     <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script> -->
     
     <!-- Data table plugin-->
-    <script type="text/javascript" src="<?= media(); ?>/js/plugins/jquery.dataTables.min.js"></script>
-    <script type="text/javascript" src="<?= media(); ?>/js/plugins/dataTables.bootstrap.min.js"></script>
-    <script type="text/javascript" src="<?= media(); ?>/js/plugins/bootstrap-select.min.js"></script>
+    <script type="text/javascript" src="<?= media(); ?>js/plugins/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="<?= media(); ?>js/plugins/dataTables.bootstrap.min.js"></script>
+    <script type="text/javascript" src="<?= media(); ?>js/plugins/bootstrap-select.min.js"></script>
 
 <!-- Scripts para los botones de exportacion de datos en datatable -->
     <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.5.2/js/dataTables.buttons.min.js"></script>
@@ -36,9 +36,9 @@
     <script src="https://code.highcharts.com/modules/accessibility.js"></script>
 
     <!-- DataPicker -->
-    <script src="<?= media(); ?>/js/datepicker/accessibility.js"></script>
+    <script src="<?= media(); ?>js/datepicker/accessibility.js"></script>
 
-    <script type="text/javascript" src="<?= media(); ?>/js/datepicker/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="<?= media(); ?>js/datepicker/jquery-ui.min.js"></script>
     
 
     <script src="<?= media(); ?>js/<?= $data['page_functions_js']; ?>"></script>

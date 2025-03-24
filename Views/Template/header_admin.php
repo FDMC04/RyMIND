@@ -14,7 +14,7 @@
 		$descripcion = DESCRIPCION;
 		$nombrePagina = NOMBRE_EMPRESA;
 		$urlWeb = base_url();
-		$urlImg = media()."/images/logo560x292.png";
+		$urlImg = media()."images/logo560x292.png";
 		if(!empty($data['page_title'])){
 			// ! CAMBIAR AQUI EL VALOR DE LA DESCRIPCION
 			$descripcion = $data['page_name'];
@@ -32,23 +32,22 @@
     <title><?= $data['page_tag']; ?></title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="author" content="FranciscoMeza">
-    <!-- Color del template -->
+    <meta name="author" content="FranciscoMeza">    <!-- Color del template -->
     <meta name="theme-color" content="#009688">
     <!-- Main CSS-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="<?= media(); ?>/css/main.css">
-    <link rel="stylesheet" type="text/css" href="<?= media(); ?>/css/bootstrap-select.min.css">
-    <link rel="stylesheet" type="text/css" href="<?= media(); ?>/js/datepicker/jquery-ui.min.css">
+    <link rel="stylesheet" type="text/css" href="<?= media(); ?>css/main.css">
+    <link rel="stylesheet" type="text/css" href="<?= media(); ?>css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="<?= media(); ?>js/datepicker/jquery-ui.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans&family=Lato&family=Montserrat&family=Nunito&family=Poppins&family=Quicksand&family=Raleway&family=Rubik&display=swap" rel="stylesheet">
     <!-- Font-icon css-->
-    <link rel="stylesheet" type="text/css" href="<?= media(); ?>/css/style.css">
+    <link rel="stylesheet" type="text/css" href="<?= media(); ?>css/style.css">
     <link rel="shortcut icon" href="<?= media(); ?>images/logo.png">  
   </head>
   <body class="app sidebar-mini">
     <div id="divLoading">
       <div>
-        <img src="<?= media(); ?>/images/loading.svg" alt="Loading">
+        <img src="<?= media(); ?>images/loading.svg" alt="Loading">
       </div>
     </div>
     <!-- Navbar-->

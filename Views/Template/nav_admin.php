@@ -1,7 +1,7 @@
     <!-- Sidebar menu-->
     <div class="app-sidebar__overlay" data-toggle="sidebar"></div>
     <aside class="app-sidebar">
-      <div class="app-sidebar__user"><img width="50px" height="50px" class="app-sidebar__user-avatar" src="<?= media();?>/images/user.png" alt="User Image">
+      <div class="app-sidebar__user"><img width="50px" height="50px" class="app-sidebar__user-avatar" src="<?= media();?>images/user.png" alt="User Image">
         <div>
           <p class="app-sidebar__user-name"><a href="<?= base_url(); ?>/usuarios/perfil" style="text-decoration: none;"></a><?= $_SESSION['userData']['nombres'] ?></p>
           <p class="app-sidebar__user-designation"><?= $_SESSION['userData']['nombrerol'] ?></p>

@@ -238,7 +238,7 @@
                                 <div>
                                     <label for="paypal">
                                         <input type="radio" name="payment-method" id="paypal" class="methodpago" checked="" value="Paypal">
-                                        <img src="<?= media() ?>/images/img-paypal.jpg" alt="Icono de PayPal" class="ml-space-sm" width="74" height="20">
+                                        <img src="<?= media() ?>images/img-paypal.jpg" alt="Icono de PayPal" class="ml-space-sm" width="74" height="20">
                                     </label>
                                 </div>
                                 <div>

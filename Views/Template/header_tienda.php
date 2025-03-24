@@ -23,7 +23,7 @@
 		$descripcion = DESCRIPCION;
 		$nombreProducto = NOMBRE_EMPRESA;
 		$urlWeb = base_url();
-		$urlImg = media()."/images/logo560x292.png";
+		$urlImg = media()."images/logo560x292.png";
 		if(!empty($data['producto'])){
 			// ! CAMBIAR AQUI EL VALOR DE LA DESCRIPCION
 			$descripcion = $data['producto']['desc_corta'];
@@ -44,33 +44,33 @@
 <!--===============================================================================================-->	
 	<link rel="icon" type="image/png" href="<?= media(); ?>images/logo.png"/>
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/vendor/bootstrap/css/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/vendor/bootstrap/css/bootstrap.min.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/fonts/iconic/css/material-design-iconic-font.min.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/fonts/iconic/css/material-design-iconic-font.min.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/fonts/linearicons-v1.0.0/icon-font.min.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/fonts/linearicons-v1.0.0/icon-font.min.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/vendor/animate/animate.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/vendor/animate/animate.css">
 <!--===============================================================================================-->	
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/vendor/css-hamburgers/hamburgers.min.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/vendor/css-hamburgers/hamburgers.min.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/vendor/animsition/css/animsition.min.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/vendor/animsition/css/animsition.min.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/vendor/select2/select2.min.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/vendor/select2/select2.min.css">
 <!--===============================================================================================-->	
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/vendor/daterangepicker/daterangepicker.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/vendor/daterangepicker/daterangepicker.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/vendor/slick/slick.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/vendor/slick/slick.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/vendor/MagnificPopup/magnific-popup.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/vendor/MagnificPopup/magnific-popup.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/vendor/perfect-scrollbar/perfect-scrollbar.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/vendor/perfect-scrollbar/perfect-scrollbar.css">
 <!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/css/util.css">
-	<link rel="stylesheet" type="text/css" href="<?=media()?>/tienda/css/main.css">
-    <link rel="stylesheet" type="text/css" href="<?= media(); ?>/css/style.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/css/util.css">
+	<link rel="stylesheet" type="text/css" href="<?=media()?>tienda/css/main.css">
+    <link rel="stylesheet" type="text/css" href="<?= media(); ?>css/style.css">
 <!--===============================================================================================-->
 </head>
 <body class="animsition">
@@ -96,7 +96,7 @@
 </div>
 	<div id="divLoading">
       <div>
-        <img src="<?= media(); ?>/images/loading.svg" alt="Loading">
+        <img src="<?= media(); ?>images/loading.svg" alt="Loading">
       </div>
     </div>
 	
@@ -194,7 +194,7 @@
 		<div class="wrap-header-mobile">
 			<!-- Logo moblie -->		
 			<div class="logo-mobile">
-				<a href="<?= base_url(); ?>"><img src="<?= media(); ?>/images/logo.png" alt="Tienda Virtual"></a>
+				<a href="<?= base_url(); ?>"><img src="<?= media(); ?>images/logo.png" alt="Tienda Virtual"></a>
 			</div>
 
 			<!-- Icon header -->
