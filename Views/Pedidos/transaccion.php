@@ -1,6 +1,5 @@
 <?php 
   headerAdmin($data); 
-//   getModal('modalProductos',$data);
 ?>
 <div id="divModal"></div>
 <main class="app-content">
@@ -17,13 +16,11 @@
     <div class="col-md-12">
         <div class="tile">
             <?php 
-            // dep($data['objTransaccion']);
                 if(empty($data['objTransaccion'])){
             ?>
             <p>Datos no encontrados.</p>
             <?php
                 }else{
-                    // Datos de transaccion
                     $trs = $data['objTransaccion']->purchase_units[0];
                     $cl = $data['objTransaccion']->payer;
                     $idTransaccion = $trs->payments->captures[0]->id;
@@ -31,13 +28,10 @@
                     $estado = $trs->payments->captures[0]->status;
                     $monto = $trs->payments->captures[0]->amount->value;
                     $moneda = $trs->payments->captures[0]->amount->currency_code;
-
-                    // Datos del cliente
                     $nombreCliente = $cl->name->given_name.' '.$cl->name->surname;
                     $emailCliente = $cl->email_address;
                     $telCliente = isset($cl->phone) ? $cl->phone->phone_number->national_number : "";
                     $codCiudad = $cl->address->country_code;
-
                     $direccion1 = $trs->shipping->address->address_line_1;
                     $direccion2 = $trs->shipping->address->admin_area_2;
                     $direccion3 = $trs->shipping->address->admin_area_1;

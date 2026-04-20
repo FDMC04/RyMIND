@@ -61,7 +61,7 @@
         <?php if(!empty($_SESSION['permisos'][MPEDIDOS]['r'])) { ?>
           <li>
             <a class="app-menu__item" href="<?= base_url(); ?>/pedidos">
-              <i class="app-menu__icon fa fa-shopping-cart" aria-hidden="true"></i>
+              <i class="app-menu__icon fa-solid fa-box" aria-hidden="true"></i>
               <span class="app-menu__label">Pedidos</span>
             </a>
           </li>
@@ -69,7 +69,7 @@
         <?php if(!empty($_SESSION['permisos'][MCOTIZACIONES]['r'])) { ?>
           <li>
             <a class="app-menu__item" href="<?= base_url(); ?>/cotizaciones">
-              <i class="app-menu__icon fa fa-shopping-cart" aria-hidden="true"></i>
+              <i class="app-menu__icon fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
               <span class="app-menu__label">Cotizaciones</span>
             </a>
           </li>
@@ -77,15 +77,15 @@
         <?php if(!empty($_SESSION['permisos'][MESTADOCUENTA]['r'])) { ?>
           <li class="treeview">
           <a class="app-menu__item" href="#" data-toggle="treeview">
-            <i class="app-menu__icon fa-solid fa-basket-shopping"></i>
+            <i class="app-menu__icon fa-solid fa-table"></i>
             <span class="app-menu__label">Estado de Cuenta</span><i class="treeview-indicator fa fa-angle-right"></i>
           </a>
             <ul class="treeview-menu">
               <?php if(!empty($_SESSION['permisos'][MESTADOCUENTA]['r'])) { ?>
-              <li><a class="treeview-item" href="<?= base_url(); ?>/ec"><i class="app-menu__icon fa fa-archive"></i> Registros</a></li>
+              <li><a class="treeview-item" href="<?= base_url(); ?>/ec"><i class="app-menu__icon fa fa-solid fa-folder-open"></i> Registros</a></li>
               <?php } ?>
               <?php if(!empty($_SESSION['permisos'][MEMPRESAS]['r'])) { ?>
-              <li><a class="treeview-item" href="<?= base_url(); ?>/empresas"><i class="icon fa-solid fa-box-tissue"></i> Empresas</a></li>
+              <li><a class="treeview-item" href="<?= base_url(); ?>/empresas"><i class="icon fa-solid fa-building"></i> Empresas</a></li>
               <?php } ?>
             </ul>
           </li>

@@ -3,9 +3,9 @@
 	class Suscriptores extends Controllers{
 		public function __construct()
 		{
-			// sessionStart();
+			sessionStart();
 			parent::__construct();
-			session_start();
+			// session_start();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
@@ -19,7 +19,7 @@
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Suscriptores";
-			$data['page_title'] = "SUSCRIPTORES <small>Tienda Virtual</small>";
+			$data['page_title'] = "SUSCRIPTORES <small>RyMIND</small>";
 			$data['page_name'] = "suscriptores";
 			$data['page_functions_js'] = "functions_suscriptores.js";
 			$this->views->getView($this,"suscriptores",$data);

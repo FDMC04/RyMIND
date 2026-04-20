@@ -1,5 +1,4 @@
 <?php  
-
 	class ClientesModel extends Mysql
 	{
 		private $intIdUsuario;
@@ -11,16 +10,13 @@
 		private $strPassword;
 		private $strToken;
 		private $intTipoId;
-		// private $intStatus;
 		private $strNit;
 		private $strNomFiscal;
 		private $strDirFiscal;
-
 		public function __construct()
 		{
 			parent::__construct();
 		}
-
 		public function insertCliente(string $identificacion, string $nombre, string $apellido, int $telefono, string $email, string $password, int $tipoid, string $nit, string $nomfiscal, string $dirfiscal){
 			$this->strIdentificacion = $identificacion;
 			$this->strNombre = $nombre;
@@ -34,10 +30,8 @@
 			$this->strNomFiscal = $nomfiscal;
 			$this->strDirFiscal = $dirfiscal;
 			$return = 0;
-
 			$sql = "SELECT * FROM persona WHERE email_user = '{$this->strEmail}' or identificacion = '{$this->strIdentificacion}'";
 			$request = $this->select_all($sql);
-
 			if(empty($request))
 			{
 				$query_insert = "INSERT INTO persona(identificacion, nombres, apellidos, telefono, email_user, password, rolid, nit, nombrefiscal, direccionfiscal) VALUES(?,?,?,?,?,?,?,?,?,?)";

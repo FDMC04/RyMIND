@@ -1,5 +1,4 @@
 <?php  
-
 	class Categorias extends Controllers{
 		public function __construct()
 		{
@@ -11,19 +10,17 @@
 			}
 			getPermisos(MCATEGORIAS);
 		}
-
 		public function Categorias()
 		{
 			if(empty($_SESSION['permisosMod']['r'])){
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Categorias";
-			$data['page_title'] = "Categorias <small>Tienda Virtual</small>";
+			$data['page_title'] = "Categorias <small>RyMIND</small>";
 			$data['page_name'] = "categorias";
 			$data['page_functions_js'] = "functions_categorias.js";
 			$this->views->getView($this,"categorias",$data);
 		}
-
 		public function setCategoria(){
 			if($_POST){
 				if(empty($_POST['txtNombre']) || empty($_POST['txtDescripcion']) || empty($_POST['listStatus']))
@@ -31,16 +28,12 @@
 					$arrResponse = array("status" => false, "msg" => 'Datos incorrectos');
 				}else{
 					$intIdcategoria = intval($_POST['idCategoria']);
-
 					$strCategoria = strClean($_POST['txtNombre']);
 					$strDescripcion = strClean($_POST['txtDescripcion']);
 					$intStatus = intval($_POST['listStatus']);
-
 					$ruta = strtolower(clear_cadena($strCategoria));
 					$ruta = str_replace(" ", "-", $ruta);
-
 					$request_categoria = "";
-
 					$foto = $_FILES['foto'];
 					$nombre_foto = $foto['name'];
 					$type = $foto['type'];

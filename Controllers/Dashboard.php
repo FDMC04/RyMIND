@@ -1,24 +1,21 @@
 <?php
-
 	class Dashboard extends Controllers{
 		public function __construct()
 		{
-			// sessionStart();
-			session_start();
+			sessionStart();
+			// session_start();
 			parent::__construct();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
 			}
             getPermisos(MDASHBOARD);
-
 		}
-
 		public function dashboard()
 		{
 			$data['page_id'] = 2;
-			$data['page_tag'] = "Dashboard - Tienda Virtual";
-			$data['page_title'] = "Dashboard - Tienda Virtual";
+			$data['page_tag'] = "Dashboard - RyMIND";
+			$data['page_title'] = "Dashboard - RyMIND";
 			$data['page_name'] = "dashboard";
 			$data['page_functions_js'] = "functions_dashboard.js";
 			$data['usuarios'] = $this->model->cantUsuarios();
@@ -27,18 +24,11 @@
 			$data['pedidos'] = $this->model->cantPedidos();
 			$data['lastOrders'] = $this->model->lastOrders();
 			$data['productosTen'] = $this->model->productosTen();
-
 			$fechaA = date('Y');
 			$mes = date('m');
-
 			$data['pagosMes'] = $this->model->SelectPagosMes($fechaA,$mes);
-
 			$data['ventasMDia'] = $this->model->SelectVentasMes($fechaA,$mes);
-
 			$data['ventasFA'] = $this->model->SelectVentasFA($fechaA);
-			// dep(json_encode($data['ventasMDia']));exit;
-			// dep($data['pagosMes']);
-			// dep($data['ventasFA']);
 			if($_SESSION['userData']['idrol'] == RCLIENTES){
 				$this->views->getView($this,"dashboardCliente",$data);
 			}else {

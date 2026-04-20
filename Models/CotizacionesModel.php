@@ -1,9 +1,7 @@
 <?php  
-
 	class CotizacionesModel extends Mysql
 	{
 		public $intId;
-        
 		public function selectCotizaciones()
         {
             $sql = "SELECT id, servicio, correo, direccion, info, DATE_FORMAT(fecha, '%d/%m/%Y') as fecha, status 
@@ -13,7 +11,6 @@
             $request = $this->select_all($sql);
             return $request;
         }
-
 		public function upCotizacion(int $id)
 		{
 			$this->intId = $id;
@@ -28,7 +25,6 @@
             }
 			return $request;
 		}
-        
 		public function deleteCotizacion(int $id)
 		{
 			$this->intId = $id;

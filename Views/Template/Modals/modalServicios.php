@@ -1,4 +1,3 @@
-<!-- Modal -->
 <div class="modal fade" id="modalFormServicios" tabindex="-1" role="dialog" aria-hidden="true">
   <div class="modal-dialog modal-xl" >
     <div class="modal-content">
@@ -11,9 +10,7 @@
       <div class="modal-body">
         <form id="formServicios" name="formServicios" class="form-horizontal">
           <input type="hidden" id="idServicio" name="idServicio" value="">
-
           <p class="text-primary">Los campos con asterisco (<span class="required">*</span>) son obligatorios.</p>
-
           <div class="row">
             <div class="col-md-8">
               <div class="form-group">

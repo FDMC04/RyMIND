@@ -1,5 +1,4 @@
 <?php  
-
 	class PaginasModel extends Mysql
 	{
         private $intIdPagina;
@@ -8,19 +7,15 @@
         private $intStatus;
         private $strRuta;
         private $strImagen;
-
-
 		public function __construct()
 		{
 			parent::__construct();
 		}
-
         public function selectPaginas(){
             $sql = "SELECT idpost, titulo, DATE_FORMAT(datecreated, '%d/%m/%Y') as fecha, ruta, status FROM post WHERE status != 0 ";
             $request = $this->select_all($sql);
             return $request;
         }
-
         public function updatePost(int $idPost, string $titulo, string $contenido, string $portada, int $status){
             $this->intIdPagina = $idPost;
             $this->strTitulo = $titulo;
@@ -37,7 +32,6 @@
             $request = $this->update($sql, $arrData);
             return $request;
         }
-
         public function insertPost(string $titulo, string $contenido, string $portada, string $ruta, int $status){
             $this->strTitulo = $titulo;
             $this->strContenido = $contenido;

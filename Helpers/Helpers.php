@@ -1,24 +1,19 @@
 <?php  
 	use PHPMailer\PHPMailer\PHPMailer;
 	use PHPMailer\PHPMailer\Exception;
-
 	require 'Libraries/phpmailer/Exception.php';
 	require 'Libraries/phpmailer/PHPMailer.php';
 	require 'Libraries/phpmailer/SMTP.php';
-
 	// Retorna la url del proyecto
 	function base_url()
 	{
 		return BASE_URL;
 	}
-
 	// 
 	function media()
 	{
 		return BASE_URL."/Assets/";
 	}
-
-	// Muestra informacion formateada
 	function dep ($data)
 	{
 		$format = print_r('<pre>');
@@ -26,37 +21,31 @@
 		$format .= print_r('</pre>');
 		return $format;
 	}
-
 	function headerAdmin($data="")
 	{
 		$view_header = "Views/Template/header_admin.php";
 		require_once ($view_header);
 	}
-
 	function footerAdmin($data="")
 	{
 		$view_footer = "Views/Template/footer_admin.php";
 		require_once($view_footer);
 	}
-
 	function headerTienda($data="")
 	{
 		$view_header = "Views/Template/header_tienda.php";
 		require_once ($view_header);
 	}
-
 	function footerTienda($data="")
 	{
 		$view_footer = "Views/Template/footer_tienda.php";
 		require_once($view_footer);
 	}
-
 	function getModal(string $nameModal, $data)
 	{
 		$view_modal = "Views/Template/Modals/{$nameModal}.php";
 		require_once $view_modal;
 	}
-
 	function getFile(string $url, $data)
 	{
 		ob_start();
@@ -89,40 +78,23 @@
 			ob_start();
 			require_once("Views/Template/Email/".$template.".php");
 			$mensaje = ob_get_clean();
-	
 			try {
-				//Server settings
-				$mail->SMTPDebug = 0;                      //Enable verbose debug output
-				$mail->isSMTP();                                            //Send using SMTP
-				$mail->Host       = 'smtp.gmail.com';                     //Set the SMTP server to send through
-				$mail->SMTPAuth   = true;                                   //Enable SMTP authentication
-				$mail->Username   = 'fdmcpruebas@gmail.com';                     //SMTP username
-				$mail->Password   = 'sfce pkgg dnco nnzy';                               //SMTP password
+				$mail->SMTPDebug = 0;
+				$mail->isSMTP();
+				$mail->Host       = 'smtp.gmail.com';
+				$mail->SMTPAuth   = true;
+				$mail->Username   = 'fdmcpruebas@gmail.com';
+				$mail->Password   = 'sfce pkgg dnco nnzy';
 				$mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-				$mail->Port = 587;                                  //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
-	
-				//Recipients
+				$mail->Port = 587;
 				$mail->setFrom('franciscodanielmzca@gmail.com', 'Servidor Local');
-				$mail->addAddress($data['email']);     //Add a recipient
-				// Sirven para enviar copia del correo
-				// $mail->addAddress('ellen@example.com');               //Name is optional
-				// $mail->addReplyTo('info@example.com', 'Information');
-				// $mail->addCC('cc@example.com');
+				$mail->addAddress($data['email']);
 				if(!empty($data['emailCopia'])){
 					$mail->addBCC($data['emailCopia']);
 				}
-	
-				// Sirven para enviar un archivo adjunto
-				//Attachments
-				// $mail->addAttachment('/var/tmp/file.tar.gz');         //Add attachments
-				// $mail->addAttachment('/tmp/image.jpg', 'new.jpg');    //Optional name
-	
-				//Content
-				$mail->isHTML(true);                                  //Set email format to HTML
+				$mail->isHTML(true);
 				$mail->Subject = $data['asunto'];
 				$mail->Body    = $mensaje;
-				// $mail->AltBody = 'This is the body in plain text for non-HTML mail clients';
-	
 				$mail->send();
 				return true;
 			} catch (Exception $e) {

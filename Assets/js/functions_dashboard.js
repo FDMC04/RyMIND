@@ -1,4 +1,3 @@
-
 $('.date-picker').datepicker( {
     closeText: 'Cerrar',
 	prevText: '<Ant',
@@ -15,7 +14,6 @@ $('.date-picker').datepicker( {
         $(this).datepicker('setDate', new Date(inst.selectedYear, inst.selectedMonth, 1));
     }
 });
-
 function fntSearchPagos(){
     let fecha = document.querySelector(".pagoMes").value;
     if(fecha == ""){
@@ -39,7 +37,6 @@ function fntSearchPagos(){
         }
     }
 }
-
 function fntSearchVMes(){
     let fecha = document.querySelector(".ventasMes").value;
     if(fecha == ""){
@@ -63,7 +60,6 @@ function fntSearchVMes(){
         }
     }
 }
-
 function fntSearchVA(){
     let fecha = document.querySelector(".ventasA").value;
     if(fecha == ""){

@@ -1,4 +1,10 @@
+
 <?php   
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+
     headerTienda($data); 
 	$subtotal = 0;
 	$total = 0;
@@ -12,8 +18,7 @@
 <script src="https://www.paypal.com/sdk/js?client-id=<?= IDCLIENTE ?>&currency=<?= CURRENCY ?>">
 </script>
 <script>
-    // paypal.Buttons().render('#paypal-button-container');
-
+        // paypal.Buttons().render('#paypal-button-container');
     paypal.Buttons({
         createOrder: function(data, actions) {
             return actions.order.create({
@@ -288,6 +293,11 @@
             </div>
         </div>
     </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            $('#modalTerminos').modal('hide');
+        });
+    </script>
     <?php
         footerTienda($data); 
     ?>

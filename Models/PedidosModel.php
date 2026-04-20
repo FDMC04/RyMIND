@@ -2,15 +2,12 @@
 	class PedidosModel extends Mysql
 	{
 		private $idTransaccion;
-
 		// private $objCategoria;
 		public function __construct()
 		{
 			parent::__construct();
 			// $this->objCategoria = new CategoriasModel();
 		}
-
-
 		public function selectPedidos($idpersona = null){
 			$where = "";
 			if($idpersona != null){
@@ -20,7 +17,6 @@
             $request = $this->select_all($sql);
             return $request;
 		}
-
 		public function selectPedido(int $idpedido, $idpersona = null){
 			$busqueda = "";
 			if($idpersona != null){

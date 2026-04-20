@@ -1,30 +1,27 @@
 <?php
-
 	class Usuarios extends Controllers{
 		public function __construct()
 		{
-			// sessionStart();
+			sessionStart();
 			parent::__construct();
-			session_start();
+			// session_start();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
 			}
 			getPermisos(MUSUARIOS);
 		}
-
 		public function Usuarios()
 		{
 			if(empty($_SESSION['permisosMod']['r'])){
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Usuarios";
-			$data['page_title'] = "USUARIOS <small>Tienda Virtual</small>";
+			$data['page_title'] = "USUARIOS <small>RyMIND</small>";
 			$data['page_name'] = "usuarios";
 			$data['page_functions_js'] = "functions_usuarios.js";
 			$this->views->getView($this,"usuarios",$data);
 		}
-
 		public function setUsuario(){
 			if($_POST){
 				

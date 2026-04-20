@@ -4,7 +4,8 @@
 		public function __construct()
 		{
 			parent::__construct();
-			session_start();
+			// session_start();
+			sessionStart();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');

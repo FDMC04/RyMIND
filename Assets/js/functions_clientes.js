@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function(){
 					}
 				}
 				divLoading.style.display = "none";
-              	return false;
+            	return false;
 			}
 
 		}

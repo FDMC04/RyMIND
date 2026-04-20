@@ -1,29 +1,18 @@
 <?php  
-
-    // require_once("Libraries/Core/Mysql.php");
 	class ServiciosModel extends Mysql
 	{
-        
-		// public function selectServicios()
-		// {
-		// 	$sql = "SELECT idsuscripcion, nombre, email, DATE_FORMAT(datecreated, '%d/%m/%Y') as fecha FROM suscripciones ORDER BY idsuscripcion DESC";
-        //     $request = $this->select_all($sql);
-        //     return $request;
-		// }
         public function __construct()
 		{
 			parent::__construct();
 		}
-
         public function cantServicios(){
             $sql = "SELECT COUNT(*) as total_registros FROM producto WHERE status = 1 AND categoriaid = ". CSERVICIO ." ";
             $result_register = $this->select($sql);
             $total_registro = $result_register;
             return $total_registro;
         }
-
         public function getServiciosPag($desde, $porpagina)
-       {
+        {
             $sql = "SELECT
                 p.idproducto,
                 p.codigo,

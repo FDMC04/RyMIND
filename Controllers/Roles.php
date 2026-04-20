@@ -1,11 +1,10 @@
 <?php
-
 	class Roles extends Controllers{
 		public function __construct()
 		{
-			// sessionStart();
+			sessionStart();
 			parent::__construct();
-			session_start();
+			// session_start();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
@@ -20,7 +19,7 @@
 			}
 			$data['page_id'] = 3;
 			$data['page_tag'] = "Roles usuario";
-			$data['page_title'] = "Roles Usuario <small>Tienda Virtual</small>";
+			$data['page_title'] = "Roles Usuario <small>RyMIND</small>";
 			$data['page_name'] = "rol_usuario";
 			$data['page_functions_js'] = "functions_roles.js";
 			$this->views->getView($this,"roles",$data);
@@ -33,7 +32,7 @@
 			$btnEdit = '';
 			$btnDelete = '';			
 			if($_SESSION['permisosMod']['r'])
-				{
+			{
 				$arrData = $this->model->selectRoles();
 
 				for ($i=0; $i < count($arrData); $i++) { 

@@ -1,7 +1,6 @@
 let tableRoles;
 let rowTable = "";
 let divLoading = document.querySelector("#divLoading");
-
 document.addEventListener('DOMContentLoaded', function(){
 	tableRoles = $('#tableRoles').dataTable({
 		"aProcessing":true,

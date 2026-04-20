@@ -4,12 +4,7 @@
     $idpagina = $data['page']['idpost'];
 	$arrServicios = $data['servicios'];
     $data['servicios'] = $arrServicios;
-
-	// $arrImages = $arrProducto['images'];
 ?>
-<!-- <script>
-    document.querySelector('header').classList.add('header-v4');
-</script> -->
 	<section class="bg-img1 txt-center p-lr-15 p-tb-92" style="background-image: url(<?= $banner ?>);">
 		<h2 class="ltext-105 cl0 txt-center">
 			<?= $data['page']['titulo'] ?>
@@ -19,7 +14,6 @@
         <div class="container">
             <div class="row isotope-grid">
                 <?php 
-                // if(!empty($arrProductos)){
                     if(count($arrServicios) > 0){
                         for ($p=0; $p < count($arrServicios) ; $p++) {
                             $ruta = $arrServicios[$p]['ruta'];
@@ -38,7 +32,6 @@
                                         Cotizar
                                     </a>
                                 </div>
-
                                 <div class="block2-txt flex-w flex-t p-t-14">
                                     <div class="block2-txt-child1 flex-col-l ">
                                         <a href="<?= base_url().'/tienda/servicio/'.$arrServicios[$p]['idproducto'].'/'.$ruta;  ?>" class="stext-104 cl4 hov-cl1 trans-04 js-name-b2 p-b-6">

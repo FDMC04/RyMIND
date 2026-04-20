@@ -1,31 +1,28 @@
 <?php
-
     class Empresas extends Controllers{
         public function __construct()
         {
-            // sessionStart();
+            sessionStart();
             parent::__construct();
-			session_start();
+			// session_start();
             if(empty($_SESSION['login']))
             {
                 header('location: '.base_url().'/login');
             }
             getPermisos(MEMPRESAS);
         }
-
         public function Empresas()
         {
             if(empty($_SESSION['permisosMod']['r'])){
                 header("Location: " . base_url(). '/dashboard');
             }
             $data['page_tag'] = "Empresas";
-            $data['page_title'] = "EMPRESAS <small>Tienda Virtual</small>";
+            $data['page_title'] = "EMPRESAS <small>RyMIND</small>";
             $data['page_name'] = "empresas";
             $data['page_functions_js'] = "functions_empresas.js";
 			$data['columns'] = getColumns();
             $this->views->getView($this,"empresas",$data);
         }
-
         public function getEmpresas()
         {
             if($_SESSION['permisosMod']['r'])
@@ -35,7 +32,6 @@
                     // $btnView = '';
                     $btnEdit = '';
                     $btnDelete = '';
-
                     if($arrData[$i]['status'] == 1)
                     {
                         $arrData[$i]['status'] = '<span class="badge badge-success">Activo</span>';

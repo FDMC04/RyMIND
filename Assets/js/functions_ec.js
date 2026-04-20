@@ -1,6 +1,5 @@
 let tableInventario;
 let exportColumns = [];
-// let isModalOpen = false;
 let rowTable = "";
 let selectEmp = document.querySelector('#listEmpresa').value;
 let divLoading = document.querySelector("#divLoading");
@@ -374,8 +373,7 @@ document.addEventListener('DOMContentLoaded', function(){
 			let intUsuario = document.querySelector("#listUsuario").value;
 			let dateFechaCot = document.querySelector("#txtFechaCot").value;
 			let strCotizacion = document.querySelector("#txtCotizacion").value;
-			let intImporte = document.querySelector("#txtImporte").value;
-			if(strDescripcion == ''  || intEmpresa == ''  || intUsuario == '' || dateFechaCot == '' || strCotizacion == '' || intImporte == '' ){
+			if(strDescripcion == ''  || intEmpresa == ''  || intUsuario == '' || dateFechaCot == '' || strCotizacion == ''){
 				swal("Atencion", "Los campos con asterisco son obligatorios.", "error");
 				return false;
 			}
@@ -412,8 +410,7 @@ document.addEventListener('DOMContentLoaded', function(){
 			let intUsuario = document.querySelector("#listUsuarioEd").value;
 			let dateFechaCot = document.querySelector("#txtFechaCotEd").value;
 			let strCotizacion = document.querySelector("#txtCotizacionEd").value;
-			let intImporte = document.querySelector("#txtImporteEd").value;
-			if(strDescripcion == ''  || intEmpresa == ''  || intUsuario == '' || dateFechaCot == '' || strCotizacion == '' || intImporte == '' ){
+			if(strDescripcion == ''  || intEmpresa == ''  || intUsuario == '' || dateFechaCot == '' || strCotizacion == '' ){
 				swal("Atencion", "Los campos con asterisco son obligatorios.", "error");
 				return false;
 			}

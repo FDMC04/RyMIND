@@ -1,5 +1,4 @@
 <?php  
-
 	class RolesModel extends Mysql
 	{
 		// Definir las propiedades de los roles
@@ -7,12 +6,10 @@
 		public $strRol;
 		public $strDescripcion;
 		public $intStatus;
-
 		public function __construct()
 		{
 			parent::__construct();
 		}
-
 		public function selectRoles()
 		{
 			$whereAdmin = "";
@@ -24,7 +21,6 @@
 			$request = $this->select_all($sql);
 			return $request;
 		}
-
 		// Metodo para extraer un rol
 		// Recibe como parametro la variable idrol de tipo entero
 		public function selectRol(int $idrol)

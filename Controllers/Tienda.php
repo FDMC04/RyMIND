@@ -19,7 +19,7 @@
 		{
 			$data['page_tag'] = NOMBRE_EMPRESA;
 			$data['page_title'] = NOMBRE_EMPRESA;
-			$data['page_name'] = "tienda";
+			$data['page_name'] = "RyMIND";
 			$pagina = 1;
 			$cantProductos = $this->cantProductos();
 			$total_registro = $cantProductos['total_registros'];
@@ -104,44 +104,45 @@
 			}
 		}
 
-		public function addCarrito(){
-			if($_POST){
-				// unset($_SESSION['arrCarrito']);exit;
-				$arrCarrito = array();
-				$cantCarrito = 0;
-				// Con la funcion openssl_decrypt se desencripta el id
-				$idproducto = openssl_decrypt($_POST['id'], METHODENCRIPT, KEY);
-				$cantidad = $_POST['cant'];
-				if(is_numeric($idproducto) and is_numeric($cantidad))
-				{
-					$arrInfoProducto = $this->getProductoIDT($idproducto);
-					if(!empty($arrInfoProducto)){
-						$arrProducto = array('idproducto' => $idproducto,
-											'producto' => $arrInfoProducto['nombre'],
-											'cantidad' => $cantidad,
-											'precio' => $arrInfoProducto['precio'],
-											'imagen' => $arrInfoProducto['images'][0]['url_image']
-										);
-						if(isset($_SESSION['arrCarrito'])){
-							$on = true;
-							$arrCarrito = $_SESSION['arrCarrito'];
-							for ($pr=0; $pr < count($arrCarrito); $pr++){
-								if($arrCarrito[$pr]['idproducto'] == $idproducto){
-									$arrCarrito[$pr]['cantidad'] += $cantidad;
-									$on = false;
+			public function addCarrito(){
+				if($_POST){
+					// unset($_SESSION['arrCarrito']);exit;
+					$arrCarrito = array();
+					$cantCarrito = 0;
+					// Con la funcion openssl_decrypt se desencripta el id
+					$idproducto = openssl_decrypt($_POST['id'], METHODENCRIPT, KEY);
+					$cantidad = $_POST['cant'];
+					if(is_numeric($idproducto) and is_numeric($cantidad))
+					{
+						$arrInfoProducto = $this->getProductoIDT($idproducto);
+						if(!empty($arrInfoProducto)){
+							$arrProducto = array('idproducto' => $idproducto,
+												'producto' => $arrInfoProducto['nombre'],
+												'cantidad' => $cantidad,
+												'stock' => $arrInfoProducto['stock'],
+												'precio' => $arrInfoProducto['precio'],
+												'imagen' => $arrInfoProducto['images'][0]['url_image']
+											);
+							if(isset($_SESSION['arrCarrito'])){
+								$on = true;
+								$arrCarrito = $_SESSION['arrCarrito'];
+								for ($pr=0; $pr < count($arrCarrito); $pr++){
+									if($arrCarrito[$pr]['idproducto'] == $idproducto){
+										$arrCarrito[$pr]['cantidad'] += $cantidad;
+										$on = false;
+									}
 								}
+								if($on){
+									array_push($arrCarrito,$arrProducto);
+								}
+								$_SESSION['arrCarrito'] = $arrCarrito;
+							}else{
+								array_push($arrCarrito, $arrProducto);
+								$_SESSION['arrCarrito'] = $arrCarrito;
 							}
-							if($on){
-								array_push($arrCarrito,$arrProducto);
+							foreach($_SESSION['arrCarrito'] as $pro){
+								$cantCarrito += $pro['cantidad'];
 							}
-							$_SESSION['arrCarrito'] = $arrCarrito;
-						}else{
-							array_push($arrCarrito, $arrProducto);
-							$_SESSION['arrCarrito'] = $arrCarrito;
-						}
-						foreach($_SESSION['arrCarrito'] as $pro){
-							$cantCarrito += $pro['cantidad'];
-						}
 						$htmlCarrito = "";
 						$htmlCarrito = getFile('Template/Modals/modalCarrito',$_SESSION['arrCarrito']);
 						$arrResponse = array("status" => true,
@@ -453,7 +454,7 @@
 			// dep($data['productos']);exit;
 			$data['page_tag'] = NOMBRE_EMPRESA;
 			$data['page_title'] = NOMBRE_EMPRESA;
-			$data['page_name'] = "tienda";
+			$data['page_name'] = "RyMIND";
 			$data['pagina'] = $pagina;
 			$data['total_paginas'] = $total_paginas;
 			$data['categorias'] = $this->getCategorias();
@@ -475,7 +476,7 @@
 			$data['productos'] = $this->getProdSearch($busqueda,$desde,PROBUSCAR);
 			$data['page_tag'] = NOMBRE_EMPRESA;
 			$data['page_title'] = "Resultado de: ".$busqueda;
-			$data['page_name'] = "tienda";
+			$data['page_name'] = "RyMIND";
 			$data['pagina'] = $pagina;
 			$data['total_paginas'] = $total_paginas;
 			$data['busqueda'] = $busqueda;

@@ -1,31 +1,27 @@
 <?php
 	class Ec extends Controllers{
-
 		public function __construct()
 		{
-			// sessionStart();
+			sessionStart();
 			parent::__construct();
-			session_start();
+			// session_start();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
 			}
 			getPermisos(MESTADOCUENTA);
 		}
-
 		public function Ec()
 		{
 			if(empty($_SESSION['permisosMod']['r'])){
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Ec";
-			$data['page_title'] = "Estado De Cuenta <small>Tienda Virtual</small>";
+			$data['page_title'] = "Estado De Cuenta <small>RyMIND</small>";
 			$data['page_name'] = "ec";
 			$data['page_functions_js'] = "functions_ec.js";
 			$this->views->getView($this,"ec",$data);
 		}
-		
-		
 		public function getArticulos($selectEmp)
 		{
 			if($_SESSION['permisosMod']['r'])
@@ -36,7 +32,6 @@
 				} else {
 					$arrData = $this->model->selectArticulos($selectEmp);
 				}
-
 				if(!empty($arrData)){
 					for($i=0; $i < count($arrData); $i++){
 						// Convertir status a etiquetas
@@ -58,8 +53,6 @@
 						$arrData[$i]['options'] = '<div class="text-center">'.$btnEdit.' '. $btnDelete.'</div>';
 					}
 				} 
-				// 🚩 Si no hay datos, NO envíes fila vacía
-				// DataTables ya mostrará "No hay registros disponibles"
 				echo json_encode($arrData, JSON_UNESCAPED_UNICODE);
 			}
 			die();
@@ -103,14 +96,14 @@
 				$idArt = (isset($_POST['idArtEd']) && intval($_POST['idArtEd']) > 0) ? intval($_POST['idArtEd']) : 0;
 				if($idArt == 0){
 					// Validación para nuevo registro
-					if(empty($_POST['txtDescripcion']) || empty($_POST['listEmpresa']) || empty($_POST['listUsuario']) || empty($_POST['txtFechaCot']) || empty($_POST['txtCotizacion']) || empty($_POST['txtImporte'])){
+					if(empty($_POST['txtDescripcion']) || empty($_POST['listEmpresa']) || empty($_POST['listUsuario']) || empty($_POST['txtFechaCot']) || empty($_POST['txtCotizacion'])){
 						$arrResponse = array("status" => false, "msg" => 'Datos incorrectos.');
 						echo json_encode($arrResponse, JSON_UNESCAPED_UNICODE);
 						die();
 					}
 				} else {
 					// Validación para editar registro
-					if($_POST['txtDescripcionEd'] == '' || $_POST['listEmpresaEd'] == '' || $_POST['listUsuarioEd'] == '' || $_POST['txtFechaCotEd'] == '' || $_POST['txtCotizacionEd'] == '' || $_POST['txtImporteEd'] == ''){
+					if($_POST['txtDescripcionEd'] == '' || $_POST['listEmpresaEd'] == '' || $_POST['listUsuarioEd'] == '' || $_POST['txtFechaCotEd'] == '' || $_POST['txtCotizacionEd'] == ''){
 						$arrResponse = array("status" => false, "msg" => 'Datos incorrectos.');
 						echo json_encode($arrResponse, JSON_UNESCAPED_UNICODE);
 						die();

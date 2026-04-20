@@ -1,5 +1,4 @@
 <?php  
-
 	class CategoriasModel extends Mysql
 	{
 		public $intIdcategoria;
@@ -8,12 +7,10 @@
 		public $intStatus;
 		public $strPortada;
 		public $strRuta;
-
 		public function __construct()
 		{
 			parent::__construct();
 		}
-
 		public function insertCategoria(string $categoria, string $descripcion, string $portada, string $ruta, int $status){
 			$return = '';
 			$this->strCategoria = $categoria;
@@ -21,10 +18,8 @@
 			$this->strPortada = $portada;
 			$this->strRuta = $ruta;
 			$this->intStatus = $status;
-
 			$sql = "SELECT * FROM categoria WHERE nombre = '{$this->strCategoria}' ";
 			$request = $this->select_all($sql);
-
 			if(empty($request))
 			{
 				$query_insert = "INSERT INTO categoria (nombre,descripcion, portada, ruta, status) VALUES(?,?,?,?,?)";

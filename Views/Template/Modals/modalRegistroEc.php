@@ -71,8 +71,8 @@
                 
                 <div class="form-row">
                     <div class="form-group col-md-6">
-                        <label for="txtImporte">Importe: <span class="required">*</span></label>
-                        <input type="number" step="0.01" min="1" class="form-control" id="txtImporte" name="txtImporte" required="">
+                        <label for="txtImporte">Importe: </label>
+                        <input type="number" step="0.01" min="1" class="form-control" id="txtImporte" name="txtImporte">
                     </div>
                     <div class="form-group col-md-6">
                         <label for="txtAbono">Abono:</label>

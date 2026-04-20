@@ -2,13 +2,11 @@
     headerTienda($data); 
 	$subtotal = 0;
 	$total = 0;
-	// dep($_SESSION['arrCarrito']);
 ?>
 <br>
 <br>
 <br>
 <hr>
-<!-- breadcrumb -->
 <div class="container">
 		<div class="bread-crumb flex-w p-l-25 p-r-15 p-t-30 p-lr-0-lg">
 			<a href="<?= base_url(); ?>" class="stext-109 cl8 hov-cl1 trans-04">
@@ -21,11 +19,9 @@
 			</span>
 		</div>
 	</div>
-		
     <?php
 	if(isset($_SESSION['arrCarrito']) and count($_SESSION['arrCarrito']) > 0){
     ?>
-	<!-- Shoping Cart -->
 	<form class="bg0 p-t-75 p-b-85">
 		<div class="container">
 			<div class="row">
@@ -60,7 +56,7 @@
 												<i class="fs-16 zmdi zmdi-minus"></i>
 											</div>
 
-											<input class="mtext-104 cl3 txt-center num-product" type="number" name="num-product1" value="<?= $producto['cantidad'] ?>" idpr="<?= $idProducto ?>">
+											<input class="mtext-104 cl3 txt-center num-product" type="number" name="num-product1" value="<?= $producto['cantidad'] ?>" idpr="<?= $idProducto ?>" max="<?= $producto['stock'] ?>">
 
 											<div class="btn-num-product-up cl8 hov-btn3 trans-04 flex-c-m" idpr="<?= $idProducto ?>">
 												<i class="fs-16 zmdi zmdi-plus"></i>

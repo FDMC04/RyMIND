@@ -1,15 +1,12 @@
 <?php  
-
 	class EcModel extends Mysql
 	{
 		private $strNombre;
 		private $strRFC;
 		private $intTelefono;
 		private $strEmail;
-
 		private $intEmpresaId;
 		private $intIdArt;
-
 		private $strRemision;
 		private $strReporte;
 		private $strDescripcion;
@@ -27,20 +24,16 @@
 		private $strComplemento;
 		private $strComentario;
 		private $intStatus;
-
 		public function __construct()
 		{
 			parent::__construct();
 		}
-
         public function selectArticulos($selectEmp = null)
 		{
 			$where = "";
-
 			if (!empty($selectEmp)) {
 				$where = " AND i.empresaid = '{$selectEmp}'";
 			}
-
 			$sql = "SELECT i.idarticulo,i.remision,i.reporte,i.descripcion,e.nombreemp AS nombreemp,u.nombreusuario AS nombreusuario,i.fechacot,i.cotizacion,i.oc,i.factura,i.importe,i.iva,i.abono,i.restan,i.fechapago,i.complemento,i.comentario,i.status
 			FROM inventario i
 			INNER JOIN empresas e ON i.empresaid = e.idemp

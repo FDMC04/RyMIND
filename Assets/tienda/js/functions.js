@@ -4,11 +4,7 @@ $(".js-select2").each(function(){
 		dropdownParent: $(this).next('.dropDownSelect2')
 	});
 });
-
-
 $('.parallax100').parallax100();
-
-
 $('.gallery-lb').each(function() { // the containers for all your galleries
 	$(this).magnificPopup({
         delegate: 'a', // the selector for gallery item
@@ -19,22 +15,15 @@ $('.gallery-lb').each(function() { // the containers for all your galleries
         mainClass: 'mfp-fade'
     });
 });
-
-
-$('.js-addwish-b2').on('click', function(e){
-	e.preventDefault();
-});
-
-$('.js-addwish-b2').each(function(){
-	var nameProduct = $(this).parent().parent().find('.js-name-b2').html();
-	$(this).on('click', function(){
-		swal(nameProduct, "El producto se agrego al carito", "success");
-
-		// $(this).addClass('js-addedwish-b2');
-		// $(this).off('click');
-	});
-});
-
+// $('.js-addwish-b2').on('click', function(e){
+// 	e.preventDefault();
+// });
+// $('.js-addwish-b2').each(function(){
+// 	var nameProduct = $(this).parent().parent().find('.js-name-b2').html();
+// 	$(this).on('click', function(){
+// 		swal(nameProduct, "El producto se agrego al carito", "success");
+// 	});
+// });
 $('.js-addwish-detail').each(function(){
 	var nameProduct = $(this).parent().parent().parent().find('.js-name-detail').html();
 
@@ -45,7 +34,6 @@ $('.js-addwish-detail').each(function(){
 		$(this).off('click');
 	});
 });
-
 /*---------------------------------------------*/
 
 // $(document).ready(function(){
@@ -103,8 +91,6 @@ $('.js-addcart-detail').each(function(){
 				let objData = JSON.parse(request.responseText);
 				if(objData.status){
 					document.querySelector("#productosCarrito").innerHTML = objData.htmlCarrito;
-					// document.querySelectorAll(".cantCarrito")[0].setAttribute("data-notify",objData.cantCarrito);
-					// document.querySelectorAll(".cantCarrito")[1].setAttribute("data-notify",objData.cantCarrito);
 					const cants = document.querySelectorAll(".cantCarrito");
 					cants.forEach(element => {
 						element.setAttribute("data-notify",objData.cantCarrito)
@@ -136,16 +122,16 @@ $('.js-pscroll').each(function(){
 
 /*==================================================================
 [ +/- num product ]*/
-// $('.btn-num-product-down').on('click', function(e){
-// 	e.preventDefault();
-// 	let numProduct = Number($(this).next().val());
-// 	let idpr = this.getAttribute('idpr');
-// 	if(numProduct > 1) $(this).next().val(numProduct - 1);
-// 	let cant = $(this).next().val();
-// 	if(idpr != null){
-// 		fntUpdateCant(idpr,cant);
-// 	}
-// });
+$('.btn-num-product-down').on('click', function(e){
+	e.preventDefault();
+	let numProduct = Number($(this).next().val());
+	let idpr = this.getAttribute('idpr');
+	if(numProduct > 1) $(this).next().val(numProduct - 1);
+	let cant = $(this).next().val();
+	if(idpr != null){
+		fntUpdateCant(idpr,cant);
+	}
+});
 
 // $('.btn-num-product-up').on('click', function(){
 // 	let numProduct = Number($(this).prev().val());
@@ -157,27 +143,27 @@ $('.js-pscroll').each(function(){
 // 	}
 // });
 
-$('.btn-num-product-down').on('click', function(e){
-	e.preventDefault();
-	let input = $(this).next();
-	let numProduct = Number(input.val());
-	let idpr = this.getAttribute('idpr');
-	let step = (numProduct >= 50) ? 50 : 1;
-	let min = parseInt(input.attr('min'));
+// $('.btn-num-product-down').on('click', function(e){
+// 	e.preventDefault();
+// 	let input = $(this).next();
+// 	let numProduct = Number(input.val());
+// 	let idpr = this.getAttribute('idpr');
+// 	let step = (numProduct >= 50) ? 50 : 1;
+// 	let min = parseInt(input.attr('min'));
 
-	if(numProduct > min){
-		let newVal = numProduct - step;
-		if(newVal < min){
-			newVal = min;
-		}
-		input.val(newVal);
-	}
+// 	if(numProduct > min){
+// 		let newVal = numProduct - step;
+// 		if(newVal < min){
+// 			newVal = min;
+// 		}
+// 		input.val(newVal);
+// 	}
 
-	let cant = input.val();
-	if(idpr != null){
-		fntUpdateCant(idpr, cant);
-	}
-});
+// 	let cant = input.val();
+// 	if(idpr != null){
+// 		fntUpdateCant(idpr, cant);
+// 	}
+// });
 
 $('.btn-num-product-up').on('click', function(e){
 	e.preventDefault();
@@ -531,11 +517,9 @@ if(document.querySelector("#formServicio")){
 	let formServicio = document.querySelector("#formServicio");
 	formServicio.addEventListener('submit', function(e){
 		e.preventDefault();
-
 		let correo = document.querySelector("#txtCorreo").value;
 		let direccion = document.querySelector("#txtDireccion").value;
 		let email = document.querySelector("#txtInformacion").value;
-
 		if(correo == ""){
 			alert("El correo es obligatorio, favor de anotarlo");
 			return false;
@@ -548,7 +532,6 @@ if(document.querySelector("#formServicio")){
 			alert("Los datos son necesarios para la cotización, favor de anotarlos");
 			return false;
 		}
-
 		divLoading.style.display = "flex";
 		let request = (window.XMLHttpRequest) ? new XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
 		let ajaxUrl = base_url+'/Tienda/cotizacion';

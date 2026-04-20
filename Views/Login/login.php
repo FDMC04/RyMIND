@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!--  -->
     <meta name="author" content="Francisco Meza">
-    <meta name="theme-color" content="#009688">
+    <meta name="theme-color" content="#FFFFFFFF">
     <link rel="shortcut icon" href="<?= media(); ?>images/logo.png">
     <!--  -->
     <link rel="stylesheet" type="text/css" href="<?= media(); ?>css/main.css">
@@ -20,7 +20,7 @@
     </section>
     <section class="login-content">
       <div class="logo">
-        <h1><?= $data['page_title'] ?></h1>
+        <a href="<?= base_url(); ?>"><h1><img width="400px" src="<?= media(); ?>images/logo.png" alt="Logo"></h1></a>
       </div>
       <div class="login-box">
         <div id="divLoading">

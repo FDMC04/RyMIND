@@ -1,30 +1,27 @@
 <?php
-
 	class Cotizaciones extends Controllers{
 		public function __construct()
 		{
-			// sessionStart();
+			sessionStart();
 			parent::__construct();
-			session_start();
+			// session_start();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
 			}
 			getPermisos(MCOTIZACIONES);
 		}
-
 		public function Cotizaciones()
 		{
 			if(empty($_SESSION['permisosMod']['r'])){
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Cotizaciones";
-			$data['page_title'] = "COTIZACIONES <small>Tienda Virtual</small>";
+			$data['page_title'] = "COTIZACIONES <small>RyMIND</small>";
 			$data['page_name'] = "cotizaciones";
 			$data['page_functions_js'] = "functions_cotizaciones.js";
 			$this->views->getView($this,"cotizaciones",$data);
 		}
-
         public function getCotizaciones(){
             if($_SESSION['permisosMod']['r'])
 			{
@@ -32,12 +29,10 @@
                 {
 				    $arrData = $this->model->selectCotizaciones();
                 }
-
                 for ($i=0; $i < count($arrData); $i++) { 
                     $btnView = '';
                     $btnEdit = '';
                     $btnDelete = '';
-                
                     if($arrData[$i]['status'] == 1) {
                         $arrData[$i]['status'] = '<span class="badge badge-warning">Sin Revisar</span>';
                     } else if($arrData[$i]['status'] == 2) {

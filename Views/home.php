@@ -1,6 +1,5 @@
 <?php   
   headerTienda($data); 
-
   $arrSlider = $data['slider'];
   $arrBanner = $data['banner'];
   $arrProductos = $data['productos'];
@@ -9,13 +8,6 @@
 	$contentPage = $data['page']['contenido'];
   }
 ?>
-
-
-
-
-
-
-
 <!-- Slider -->
 <section class="section-slide">
 	<div class="wrap-slick1 rs2-slick1">
@@ -235,7 +227,7 @@
 								</div>
 
 								<div class="block2-txt-child2 flex-r p-t-3">
-									<a id="<?= openssl_encrypt($arrProductos[$p]['idproducto'],METHODENCRIPT,KEY); ?>" href="#" class="btn-addwish-b2 dis-block pos-relative js-addwish-b2 js-addcart-detail icon-header-item cl2 jov-cl1 trans-04 p-l-22 p-r-11">
+									<a id="<?= openssl_encrypt($arrProductos[$p]['idproducto'],METHODENCRIPT,KEY); ?>" href="<?= base_url() ?>/carrito" class="btn-addwish-b2 dis-block pos-relative js-addwish-b2 js-addcart-detail icon-header-item cl2 jov-cl1 trans-04 p-l-22 p-r-11">
 										<i class="zmdi zmdi-shopping-cart"></i>
 									</a>
 								</div>

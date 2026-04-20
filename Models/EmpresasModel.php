@@ -1,5 +1,4 @@
 <?php
-
     class EmpresasModel extends Mysql
     {
         private $intIdEmp;
@@ -9,19 +8,16 @@
 		private $intTelefono;
 		private $strEmail;
         private $intStatus;
-
         private $intIdUEmp;
         private $intEmpresa;
         private $strNombreU;
         private $intTelU;
         private $strCorreo;
         private $intEstado;
-
         public function __construct()
         {
             parent::__construct();
         }
-
         public function insertEmpresa(string $nombre, string $RFC, int $telefono, string $email, int $status){
 			$this->strNombre = $nombre;
 			$this->strRFC = $RFC;
@@ -29,10 +25,8 @@
 			$this->strEmail = $email;
 			$this->intStatus = $status;
 			$return = 0;
-
 			$sql = "SELECT * FROM empresas WHERE correo = '{$this->strEmail}'";
 			$request = $this->select_all($sql);
-
 			if(empty($request))
 			{
 				$query_insert = "INSERT INTO empresas(nombreemp, rfc, telefono, correo, status) VALUES(?,?,?,?,?)";

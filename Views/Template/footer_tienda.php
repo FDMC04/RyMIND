@@ -1,7 +1,5 @@
 <?php 
-
 	$catFooter = getCatFooter();
-
 ?>
 <!-- Footer -->
 	<footer class="bg3 p-t-75 p-b-32">
@@ -27,18 +25,15 @@
 						}
 					?>
 				</div>
-
 				<div class="col-sm-6 col-lg-4 p-b-50">
 					<h4 class="stext-301 cl0 p-b-30">
 						Contacto
 					</h4>
-
 					<p class="stext-107 cl7 size-201">
 						<?= DIRECCION ?><br>
 						Tel: <a class="linkFooter" href="tel:<?= TELEMPRESA ?>"><?= TELEMPRESA ?></a><br>
 						Correo: <a class="linkFooter" href="mailto:<?= EMAIL_EMPRESA ?>"><?= EMAIL_EMPRESA ?></a>
 					</p>
-
 					<div class="p-t-27">
 						<a href="<?= FACEBOOK ?>" target="_blanck" class="fs-18 cl7 hov-cl1 trans-04 m-r-16">
 							<i class="fa fa-facebook"></i>

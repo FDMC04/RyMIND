@@ -1,10 +1,9 @@
 <?php  
-
 	class Productos extends Controllers{
 		public function __construct()
 		{
-			// sessionStart();
-			session_start();
+			sessionStart();
+			// session_start();
 			parent::__construct();
 			if(empty($_SESSION['login']))
 			{
@@ -12,31 +11,26 @@
 			}
 			getPermisos(MPRODUCTOS);
 		}
-
 		public function Productos()
 		{
 			if(empty($_SESSION['permisosMod']['r'])){
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Productos/Servicio";
-			$data['page_title'] = "Productos <small>Tienda Virtual</small>";
+			$data['page_title'] = "Productos/Servicios <small>RyMIND</small>";
 			$data['page_name'] = "productos";
 			$data['page_functions_js'] = "functions_productos.js";
 			$this->views->getView($this,"productos",$data);
 		}
-
 		public function getProductos()
 		{
 			if($_SESSION['permisosMod']['r'])
 			{
-
 				$arrData = $this->model->selectProductos();
-
 				for ($i=0; $i < count($arrData); $i++) { 
 					$btnView = '';
 					$btnEdit = '';
 					$btnDelete = '';
-
 					if($arrData[$i]['status'] == 1)
 					{
 						$arrData[$i]['status'] = '<span class="badge badge-success">Activo</span>';

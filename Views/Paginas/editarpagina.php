@@ -1,7 +1,6 @@
 <?php   
   headerAdmin($data); 
   $options = $data['infoPage']['status'];
-
   $fotoActual = $data['infoPage']['portada'];
   $fotoRemove = 0;
   $imgPortada = $fotoActual != "" ? '<img id="img" src="'. media() .'images/uploads/'.$fotoActual.'">' : "";
@@ -24,7 +23,6 @@
           <li class="breadcrumb-item"><a href="<?= base_url(); ?>/paginas"><?= $data['page_title'] ?></a> | <a href="<?= $pageRuta ?>" target="_blank"><i class="fa fas fa-globe" aria-hidden="true"></i> Ver página</a></li>
         </ul>
       </div>
-
       <div class="row">
         <div class="col-md-12">
           <div class="tile">

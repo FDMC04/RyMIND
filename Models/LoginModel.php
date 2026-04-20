@@ -1,18 +1,14 @@
 <?php  
-
 	class LoginModel extends Mysql
 	{
 		private $intIdUsuario;
 		private $strUsuario;
 		private $strPassword;
 		private $strToken;
-
 		public function __construct()
 		{
 			parent::__construct();
 		}
-
-
 		public function loginUser(string $usuario, string $password)
 		{
 			$this->strUsuario = $usuario;
@@ -21,15 +17,6 @@
 			$request = $this->select($sql);
 			return $request;
 		}
-		// public function loginUser(string $usuario, string $password)
-		// {
-		// 	$this->strUsuario = $usuario;
-		// 	$this->strPassword = $password;
-		// 	$sql = "SELECT idpersona, status FROM persona WHERE email_user = '{$this->strUsuario}' and password = '{$this->strPassword}' and status != 0";
-		// 	$request = $this->select($sql);
-		// 	return $request;
-		// }
-
 		public function sessionLogin(int $iduser)
 		{
 			$this->intIdUsuario = $iduser;
@@ -39,14 +26,12 @@
 			$_SESSION['userData'] = $request;
 			return $request;
 		}
-
 		public function getUserEmail(string $strEmail){
 			$this->strUsuario = $strEmail;
 			$sql = "SELECT idpersona,nombres,apellidos,status FROM persona WHERE email_user = '$this->strUsuario' and status = 1";
 			$request = $this->select($sql);
 			return $request;
 		}
-
 		public function setTokenUser(int $idpersona, string $token)
 		{
 			$this->intIdUsuario = $idpersona;

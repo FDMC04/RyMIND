@@ -1,5 +1,4 @@
 <?php  
-
 	class ProductosModel extends Mysql
 	{
 		private $intIdProducto;
@@ -13,12 +12,10 @@
 		private $intStatus;
 		private $strRuta;
 		private $strImagen;
-
 		public function __construct()
 		{
 			parent::__construct();
 		}
-
 		public function selectProductos()
 		{
 			$sql = "SELECT
@@ -38,7 +35,6 @@
 			$request = $this->select_all($sql);
 			return $request;
 		}
-
 		public function insertProducto(string $nombre, string $desc, string $descripcion, string $codigo, int $categoriaid, string $precio, int $stock, string $ruta, int $status)
 		{
 			$this->strNombre = $nombre;

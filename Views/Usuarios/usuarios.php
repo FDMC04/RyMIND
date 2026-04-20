@@ -19,7 +19,6 @@
           <li class="breadcrumb-item"><a href="<?= base_url(); ?>/usuarios"><?= $data['page_title'] ?></a></li>
         </ul>
       </div>
-
       <div class="row">
         <div class="col-md-12">
           <div class="tile">

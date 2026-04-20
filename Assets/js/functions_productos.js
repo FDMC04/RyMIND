@@ -1,15 +1,11 @@
 document.write('<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script>');
-
 let tableProductos;
 let rowTable = "";
-
 $(document).on('focusin', function(e) {
     if ($(e.target).closest(".tox-dialog").length) {
         e.stopImmediatePropagation();
     }
 });
-
-
 window.addEventListener('load', function(){
 	tableProductos = $('#tableProductos').dataTable({
 		"aProcessing":true,

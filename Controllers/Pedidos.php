@@ -1,32 +1,29 @@
 <?php  
-
 	require_once("Models/TTipoPago.php");
 	class Pedidos extends Controllers{
 		use TTipopago;
 		public function __construct()
 		{
-			// sessionStart();
+			sessionStart();
 			parent::__construct();
-			session_start();
+			// session_start();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
 			}
 			getPermisos(MPEDIDOS);
 		}
-
 		public function Pedidos()
 		{
 			if(empty($_SESSION['permisosMod']['r'])){
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Pedidos";
-			$data['page_title'] = "Pedidos <small>Tienda Virtual</small>";
+			$data['page_title'] = "Pedidos <small>RyMIND</small>";
 			$data['page_name'] = "pedidos";
 			$data['page_functions_js'] = "functions_pedidos.js";
 			$this->views->getView($this,"pedidos",$data);
 		}
-
         public function getPedidos(){
             if($_SESSION['permisosMod']['r'])
 			{
@@ -36,7 +33,6 @@
 				}
 				$arrData = $this->model->selectPedidos($idpersona);
                 // dep($arrData);
-
 				for ($i=0; $i < count($arrData); $i++) { 
 					$btnView = '';
 					$btnEdit = '';
@@ -83,8 +79,8 @@
 				$idpersona = $_SESSION['userData']['idpersona'];
 			}
 
-			$data['page_tag'] = "Pedido - Tienda Virtual";
-			$data['page_title'] = "Pedido <small>Tienda Virtual</small>";
+			$data['page_tag'] = "Pedido - RyMIND";
+			$data['page_title'] = "Pedido <small>RyMIND</small>";
 			$data['page_name'] = "pedido";
 			$data['arrPedido'] = $this->model->selectPedido($idpedido,$idpersona);
 			$this->views->getView($this,"orden",$data);
@@ -102,7 +98,7 @@
 			$requestTransaccion = $this->model->selectTransPaypal($transaccion,$idpersona);
 			// dep($requestTransaccion);exit;
 
-			$data['page_tag'] = "Detalles de la transacción - Tienda Virtual";
+			$data['page_tag'] = "Detalles de la transacción - RyMIND";
 			$data['page_title'] = "Detalles de la transacción";
 			$data['page_name'] = "detalle_transaccion";
 			$data['objTransaccion'] = $requestTransaccion;

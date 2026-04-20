@@ -1,30 +1,26 @@
 <?php
-
 	class Paginas extends Controllers{
 		public function __construct()
 		{
-			// sessionStart();
+			sessionStart();
 			parent::__construct();
-			session_start();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
 			}
 			getPermisos(MPAGINAS);
 		}
-
 		public function Paginas()
 		{
 			if(empty($_SESSION['permisosMod']['r'])){
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Paginas";
-			$data['page_title'] = "PAGINAS <small>Tienda Virtual</small>";
+			$data['page_title'] = "PAGINAS <small>RyMIND</small>";
 			$data['page_name'] = "Paginas";
 			$data['page_functions_js'] = "functions_paginas.js";
 			$this->views->getView($this,"paginas",$data);
 		}
-
         public function editar($idpost){
 			if(empty($_SESSION['permisosMod']['u'])){
 				header("Location: " . base_url(). '/dashboard');
@@ -55,7 +51,7 @@
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Crear pagina";
-			$data['page_title'] = "CREAR PAGINA <small>Tienda Virtual</small>";
+			$data['page_title'] = "CREAR PAGINA <small>RyMIND</small>";
 			$data['page_name'] = "Crear pagina";
 			$data['page_functions_js'] = "functions_paginas.js";
 			$this->views->getView($this,"crearpagina",$data);

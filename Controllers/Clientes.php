@@ -1,30 +1,27 @@
 <?php 
-
 	class Clientes extends Controllers{
 		public function __construct()
 		{
-			// sessionStart();
+			sessionStart();
 			parent::__construct();
-			session_start();
+			// session_start();
 			if(empty($_SESSION['login']))
 			{
 				header('location: '.base_url().'/login');
 			}
 			getPermisos(MCLIENTES);
 		}
-
 		public function Clientes()
 		{
 			if(empty($_SESSION['permisosMod']['r'])){
 				header("Location: " . base_url(). '/dashboard');
 			}
 			$data['page_tag'] = "Clientes";
-			$data['page_title'] = "Clientes <small>Tienda Virtual</small>";
+			$data['page_title'] = "Clientes <small>RyMIND</small>";
 			$data['page_name'] = "clientes";
 			$data['page_functions_js'] = "functions_clientes.js";
 			$this->views->getView($this,"clientes",$data);
 		}
-
 		public function setCliente(){
 			if($_POST){
 				error_reporting(0);

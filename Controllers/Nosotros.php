@@ -11,7 +11,7 @@
 		{
 			$data['page_tag'] = NOMBRE_EMPRESA;
 			$data['page_title'] = NOMBRE_EMPRESA;
-			$data['page_name'] = "tienda_virtual";
+			$data['page_name'] = "RyMIND";
 			$data['page'] = getPageRout("nosotros");
 			if(empty($data['page'])){
 				header("location: ".base_url());

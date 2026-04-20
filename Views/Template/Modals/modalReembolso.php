@@ -1,22 +1,17 @@
 <?php
-
 $trs = $data->purchase_units[0];
 $cl = $data->payer;
-
 $idTransaccion = $trs->payments->captures[0]->id;
-
 // Datos del cliente
 $nombreCliente = $cl->name->given_name.' '.$cl->name->surname;
 $emailCliente = $cl->email_address;
 $telCliente = isset($cl->phone) ? $cl->phone->phone_number->national_number : "";
 $codCiudad = $cl->address->country_code;
-
 // Detalle montos
 $totalCompra = $trs->payments->captures[0]->seller_receivable_breakdown->gross_amount->value;
 $comision = $trs->payments->captures[0]->seller_receivable_breakdown->paypal_fee->value;
 $importeNeto = $trs->payments->captures[0]->seller_receivable_breakdown->net_amount->value;
 $moneda = $trs->payments->captures[0]->amount->currency_code;
-
 ?>
 <div class="modal fade" id="modalReembolso" tabindex="-1" role="dialog" aria-hidden="true">
   <div class="modal-dialog modal-lg" >

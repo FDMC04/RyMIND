@@ -11,7 +11,6 @@
             <h1>
             <i class="fa-solid fa-user-tag"></i> 
             <?= $data['page_title'] ?>
-            
             <?php if($_SESSION['permisosMod']['w']){ ?>
             <button class="btn btn-primary" type="button" onclick="openModalEmp();"><i class="fa-solid fa-plus"></i> Agregar Empresa</button>
             <button class="btn btn-secondary" type="button" onclick="openModalUsu();"><i class="fa-solid fa-plus"></i> Agregar Usuario de Empresa</button>
@@ -27,12 +26,6 @@
         </div>
         <div class="form-row">
             <div class="form-group col-md-6">
-                <!-- <label for="listEmpid">Empresa:</label> -->
-                <!-- <select name="listEmpid" id="listEmpid" class="form-control">
-                    <option value="1">Empresa 1</option>
-                    <option value="2">Empresa 2</option>
-                    <option value="3">Empresa 3</option>
-                </select> -->
                 <label for="listEmpidTabla">Empresa:</label>
                 <select data-live-search="true" name="listEmpidTabla" id="listEmpidTabla" class="form-control" required>
                 </select>
